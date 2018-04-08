@@ -137,7 +137,7 @@ public class StageTest extends Application{
 }
 ```
 
-[Result][img1]    
+![Result][img1]    
 
 
 
@@ -145,7 +145,7 @@ public class StageTest extends Application{
 
 
 
-[file1]: (customStageBuilderPath)
+[file1]: https://github.com/Oshan96/CustomStage/blob/master/src/lk/vivoxalabs/customstage/CustomStageBuilder.java
 
-[img1]: ex1.gif
+[img1]: https://thumb.ibb.co/dzdKBc/ex1.gif
 
