@@ -74,7 +74,7 @@ And many more ...
 ## Installing
 ---
 
-> [Download](https://github.com/Oshan96/CustomStage/releases/download/v1.2.1/CustomStage-v1.2.1.jar) and add the jar file as a dependancy to your project<br><br>
+> [Download](https://github.com/Oshan96/CustomStage/releases/) and add the jar file as a dependancy to your project<br><br>
 
 ---
 ## Examples
