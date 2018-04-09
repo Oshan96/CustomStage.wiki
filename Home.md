@@ -150,4 +150,5 @@ public class StageTest extends Application{
 [file1]: https://github.com/Oshan96/CustomStage/blob/master/src/lk/vivoxalabs/customstage/CustomStageBuilder.java
 
 [imgLogo]: https://i.imgur.com/uV4rDEM.png
-[img1]: https://thumb.ibb.co/dzdKBc/ex1.gif
+[img2]: https://thumb.ibb.co/dzdKBc/ex1.gif
+[img1]: https://i.imgur.com/EHIIUGm.gif
