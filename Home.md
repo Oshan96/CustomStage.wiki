@@ -1,6 +1,6 @@
 # CustomStage
 
-![CustomStage Logo](https://imgur.com/a/SmMy2)
+![CustomStage Logo][imgLogo]
 
 ---
 ## Table of contents
@@ -149,5 +149,5 @@ public class StageTest extends Application{
 
 [file1]: https://github.com/Oshan96/CustomStage/blob/master/src/lk/vivoxalabs/customstage/CustomStageBuilder.java
 
-[imgLogo]: https://imgur.com/a/SmMy2
+[imgLogo]: https://i.imgur.com/uV4rDEM.png
 [img1]: https://thumb.ibb.co/dzdKBc/ex1.gif
