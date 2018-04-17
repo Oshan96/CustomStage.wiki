@@ -15,13 +15,16 @@
 ## 3) [Examples](examples)
 + [Basic usage](#basic-usage)
 + [Transparent Stage](#transparent-stage)
++ Changing Scenes
 + Importing stylesheet to decorate the CustomStage
 + [Using custom icons for close,minimize and maximize/restore](#using-custom-icons)
-+ Using Navigation panes
-    + Static navigation panes
-    + Dynamic navigation drawers
-        + CustomDrawer
-        + Using built-in dynamic navigation drawers
++ [Title-bar customizing and setting application icon](#title-bar-customizing-and-setting-application-icon)
++ [Using Navigation panes](#using-navigation-panes)
+    + [Static navigation panes](#static-navigation-panes)
+    + [Dynamic navigation drawers](#dynamic-navigation-panes)
+        + [CustomDrawer](#customdrawer)
+        + [Using built-in dynamic navigation drawers](#using-built-in-dynamic-navigation-drawers)
++ A complete implementation
 
 ## 4) Sample images
 
@@ -262,6 +265,303 @@ public class StageTest extends Application{
 
 ![Result][imgIcons]
 
+### Title-bar customizing and setting application icon
+
+> **IMPORTANT** : Use CustomStage-v1.2.2 and later for this feature
+> Note : Assume "icon.png" image is located in the same directory 
+
+```java
+CustomStage stage = new CustomStageBuilder()
+                .setWindowColor("#2F75AF")     //Color of the window
+                .setWindowIcon("icon.png")     //set icon.png as application's icon
+                .setWindowTitle("Customized title-bar",HorizontalPos.LEFT,HorizontalPos.CENTER)         // Set the title as "Customized title-bar", postions close,minimize,maximize buttons to the left side of the title-bar and set the title to the center of the title-bar.
+                .setTitleColor("white")
+                .build();
+
+stage.show();
+```
+
+
+> Complete source code (Assume "icon.png" is in the same directory as "StageTest" class)
+
+```java
+import javafx.application.Application;
+import javafx.scene.image.Image;
+import javafx.fxml.FXMLLoader;
+import javafx.stage.Stage;
+import lk.vivoxalabs.customstage.CustomStage;
+import lk.vivoxalabs.customstage.CustomStageBuilder;
+import lk.vivoxalabs.customstage.tools.HorizontalPos;
+
+public class StageTest extends Application{
+
+    public static void main(String args[]){
+        launch(args);
+    }
+
+    @Override
+    public void start(Stage primaryStage) throws Exception {
+
+        CustomStage stage = new CustomStageBuilder()
+                .setWindowColor("#2F75AF")     //Color of the window
+                .setIcon("icon.png")     //set icon.png as application's icon
+                .setWindowTitle("Customized title-bar",HorizontalPos.LEFT,HorizontalPos.CENTER)         // Set the title as "Customized title-bar", postions close,minimize,maximize buttons to the left side of the title-bar and set the title to the center of the title-bar.
+                .setTitleColor("white")
+                .build();
+
+        stage.show();
+    }
+}
+```
+
+![Result][imgTitle]
+
+### Using Navigation Panes
+
+For a window, it is always easier if there are in-built navigation panes provided. Well, CustomStage does. There are two basic types of navigation panes included for four locations of the window (Top,Left,Right,Bottom)
+
+1) Static navigation panes - Navigation panes which are always visible in the given location.
+2) Dynamic navigation panes - These are drawers provided as navigation panes. These dynamic navigation can either be shown or hidden for a given event.
+
+For both these navigation types, the location of the navigation pane (where it should be located in the window) can be given using `NavigationType` enum.
+
+---
+| Navigation Pane Location | Enum | Description |
+|:---|:---|:---|
+| Top | NavigationType.TOP | Placed below the title bar and takes the width of the window|
+| Bottom | NavigationType.BOTTOM | Placed at the bottom of the window and takes the width of the window |
+| Left | NavigationType.LEFT | Placed at the left side of the window. Takes the height of the window (- height of title-bar) |
+| Right | NavigationType.RIGHT | Placed at the right side of the window. Takes the height of the window (- height of title-bar) |
+--- 
+
+From a CustomStageBuilder object, `setNavigationPane()` method is used to set a navigation pane to the stage. There are 3 different `setNavigationPane()` methods are provided in the CustomStageBuilder class.
+
+The three methods looks like following.
+
+1) `setNavigationPane(type,navigationPane)`
+2) `setNavigationPane(style,type,navigationPane)`
+3) `setNavigationPane(style,type,navigationPane,verticalSpace,horizontalSpace,isSpaceDivided)`
+
+Following table briefs each parameter of the 3 methods.
+
+---
+| Parameter | Data type | Description |
+|:-- | :-- | :-- |
+| type | NavigationType | Defines where the navigation pane should be placed within the window (Top,Bottom,Left,Right) |
+| navigationPane | Pane | The pane which should be used as the navigation pane |
+| style | Style | Style.DYNAMIC and Style.SATATIC determines whether the navigation pane should be created static or dynamic | 
+| verticslSpace | double | Applies only for dynamic navigations (`Style.DYNAMIC`) which are placed on the left/right side of the window for "type" parameter (`NavigationType.LEFT` / `NavigationType.RIGHT`). This value determines whether a space should be left (without taking the whole height of the window for the navigation pane). The given value will be counted in pixels and will be **_reduced from the height_** of the navigation pane.This value will be ignored for static navigations and for dynamic navigations which are placed at top or bottom of the window. |
+| horizontalSpace | double | Applies only for dynamic navigations (`Style.DYNAMIC`) which are placed on the top/bottom side of the window for "type" parameter (`NavigationType.TOP` / `NavigationType.BOTTOM`). This value determines whether a space should be left (without taking the whole width of the window for the navigation pane). The given value will be counted in pixels and will be **_reduced from the width_** of the navigation pane.This value will be ignored for static navigations and for dynamic navigations which are placed at left or right side of the window.
+| isSpaceDivided | boolean | Determines whether (if `true`) the given verticalSpace/horizontalSpace should be divided from top and bottom side of the window (for left/right navigations) or from left and right side of the window (for top/bottom navigations). By default (if this value is `false`), for left/right navigations, the given verticalSpace value is consumed from the top of the window (+ height of the title-bar) and for top/bottom navigations, the given horizontalSpace value is consumed by the left side of the navigation pane. | 
+---
+
+> NOTE : For static navigation panes, using `setNavigationPane(type,navigationPane)` method is enough since the other two methods focus more on dynamic navigation panes.
+
+### Static navigation panes
+
+> For the static navigation implemetation examples, `setNavigationPane(type,navigationPane)` method will be used here.
+
+1) Left static navigation
+
+```java
+AnchorPane navigationPane = new AnchorPane(new Button("Click Me on Left!"));
+navigationPane.setStyle("-fx-background-color: red;");
+CustomStage stage = new CustomStageBuilder()
+                .setWindowColor("#F4A576")     //Color of the window
+                .setWindowTitle("Left static navigation",HorizontalPos.RIGHT,HorizontalPos.CENTER)         // Set the title as "Left static navigation", postions close,minimize,maximize buttons to the right side of the title-bar and set the title to the center of the title-bar.
+                .setTitleColor("black")
+                .setNavigationPane(NavigationType.LEFT,navigationPane)
+                .build();
+
+stage.show();
+```
+![Left Static Navigation][imgLeftStaticNav]
+
+2) Right static navigation
+
+```java
+AnchorPane navigationPane = new AnchorPane(new Button("Click Me on Right!"));
+navigationPane.setStyle("-fx-background-color: red;");
+CustomStage stage = new CustomStageBuilder()
+                .setWindowColor("#F4A576")     //Color of the window
+                .setWindowTitle("Right static navigation",HorizontalPos.RIGHT,HorizontalPos.CENTER)         // Set the title as "Right static navigation", postions close,minimize,maximize buttons to the right side of the title-bar and set the title to the center of the title-bar.
+                .setTitleColor("black")
+                .setNavigationPane(NavigationType.RIGHT,navigationPane)
+                .build();
+
+stage.show();
+```
+![Right Static Navigation][imgRightStaticNav]
+
+3) Top static navigation
+
+```java
+AnchorPane navigationPane = new AnchorPane(new Button("Click Me on Top!"));
+navigationPane.setStyle("-fx-background-color: red;");
+CustomStage stage = new CustomStageBuilder()
+                .setWindowColor("#F4A576")     //Color of the window
+                .setWindowTitle("Top static navigation",HorizontalPos.RIGHT,HorizontalPos.CENTER)         // Set the title as "Top static navigation", postions close,minimize,maximize buttons to the right side of the title-bar and set the title to the center of the title-bar.
+                .setTitleColor("black")
+                .setNavigationPane(NavigationType.TOP,navigationPane)
+                .build();
+
+stage.show();
+```
+![Top Static Navigation][imgTopStaticNav]
+
+4) Bottom static navigation
+
+```java
+AnchorPane navigationPane = new AnchorPane(new Button("Click Me on Bottom!"));
+navigationPane.setStyle("-fx-background-color: red;");
+CustomStage stage = new CustomStageBuilder()
+                .setWindowColor("#F4A576")     //Color of the window
+                .setWindowTitle("Bottom static navigation",HorizontalPos.RIGHT,HorizontalPos.CENTER)         // Set the title as "Bottom static navigation", postions close,minimize,maximize buttons to the right side of the title-bar and set the title to the center of the title-bar.
+                .setTitleColor("black")
+                .setNavigationPane(NavigationType.Bottom,navigationPane)
+                .build();
+
+stage.show();
+```
+![BottomTop Static Navigation][imgBottomStaticNav]
+
+### Dynamic navigation panes
+
+> For the dynamaic navigation implemetation examples, `setNavigationPane(style,type,navigationPane,verticalSpace,horizontalSpace,isSpaceDivided)` method will be used since it covers all the posibilities of setting a dynamic navigation pane.
+
+### CustomDrawer
+
+> CustomDrawer is a modified StackPane included bundled with CustomStage, which has the basic behaviour of a Drawer. 
+
+> See the API Documentation of CustomDrawer for more details [here][drawerApiLink]
+
+### Using built-in dynamic navigation drawers
+
+> CustomDrawer is in-built with CustomStage with additional features which are : 
+
++ An event (`dynamicDrawerEvent(NavigationType type)`) is implemented within CustomStage class and can be called through a CustomStage object to hide/open navigation pane inside it when called, so it does not require to call open or hide events seperately of CustomDrawer (See the definition [here](#dynamicdrawerevent))
++ Set to top/bottom/left/right side of the window.
++ Drawers can be used for the locations (top,bottom,left,right) of the window and each drawer's `dynamicDrawerEvent(NavigationType type)` can be called seperately.
+
+### dynamicDrawerEvent
+
+> This method shall be called through the CustomStage object if a dynamic navigationPane is in use. Will call either drawer.open() or drawer.hide() method depending on the drawer's current showing state. 
+
+**How to use** 
+
+For an instance, if a dynamic navigation pane has been set for the left side of the window, and you need to set an action event on a Button (and the Button is called "btn1") when it is clicked, if that navigation pane on the left side of the window is open, it should be closed. Else, it should be open. This action event can be set using the dynamicDrawerEvent as following.
+
+> Note : "stageObject" is the CustomStage object.
+
+```java
+btn1.setOnAction(e-> {
+        stageObject.dynamicDrawerEvent(NavigationType.LEFT);
+    }
+);
+```
+
+> **Hint :** If the CustomStage object cannot be accessed inside the class, it can still be accessed through the event object and the event can be called like,
+
+```java
+btn1.setOnAction(e-> {
+        CustomStage stageObject = ((CustomStage)((Button)e.getSource()).getScene().getWindow());
+        stageObject.dynamicDrawerEvent(NavigationType.LEFT);
+    }
+);
+```
+In this dynamicDrawerEvent, NavigationType points out which drawer of the window needs to be called for open/hide event. So, it is possible for one CustomStage window to use more than one dynamic navigation drawer and call events for each drawer separately.
+
+If there is no such navigation drawer (dynamic) for the pointed location (through NavigationType parameter of the dynamicDrawerEvent method), this method will throw an exception.
+
+Ex : If the stage has only a TOP navigation pane (dynamic), then calling `stageObject.dynamicDrawerEvent(NavigationType.LEFT);` will throw an exception. Since the stage only contain a TOP navigation, then the correct drawer event should be `stageObject.dynamicDrawerEvent(NavigationType.TOP);`.
+
+> Following codes demonstrate the usage of dynamic navigation panes and dynamicDrawerEvent. 
+
+> Note : The dynamicDrawerEvents are called when the window is clicked.
+
+1) Left dynamic navigation pane
+
+```java
+AnchorPane navigationPane = new AnchorPane();
+navigationPane.setStyle("-fx-background-color: purple;");
+CustomStage stage = new CustomStageBuilder()
+                .setWindowColor("#E46780")     //Color of the window
+                .setWindowTitle("Left dynamic navigation",HorizontalPos.RIGHT,HorizontalPos.CENTER)         // Set the title as "Left dynamic navigation", postions close,minimize,maximize buttons to the right side of the title-bar and set the title to the center of the title-bar.
+                .setTitleColor("white")
+                .setNavigationPane(Style.DYNAMIC,NavigationType.LEFT,navigationPane,0,0,false) // Dynamic Left drawer with maximum height of the window (exclude the height of title-bar)
+                .build();
+
+stage.show();
+
+stage.getScene().getRoot().setOnMouseClicked(e->stage.dynamicDrawerEvent(NavigationType.LEFT));
+```
+![Left Dynamic Navigation][imgLeftDynamicNav]
+
+2) Left dynamic navigation with spacing 
+
+> In this example, a Button in the root pane is used to call the dynamicDrawerEvent.
+
+```java
+AnchorPane navigationPane = new AnchorPane();   //Pane used as the navigation
+navigationPane.setStyle("-fx-background-color: purple;");
+
+Button btnAction = new Button("Trigger Drawer Event!");
+HBox rootBox = new HBox(btnAction);     //Hbox used as the scene of the window
+rootBox.setAlignment(Pos.CENTER);
+
+CustomStage stage = new CustomStageBuilder()
+                .setWindowColor("#E46780")     //Color of the window
+                .setWindowTitle("Left dynamic navigation",HorizontalPos.RIGHT,HorizontalPos.CENTER)         // Set the title as "Left dynamic navigation", postions close,minimize,maximize buttons to the right side of the title-bar and set the title to the center of the title-bar.
+                .setTitleColor("white")
+                .setNavigationPane(Style.DYNAMIC,NavigationType.LEFT,navigationPane,50,0,false) // Dynamic Left drawer with 50px space from the top of the window (exclude the height of title-bar)
+                .build();
+
+stage.show();
+
+//Set button action to call dynamicDrawerEvent on click
+btnAction.setOnAction(e->{
+    stage.dynamicDrawerEvent(NavigationType.LEFT);
+});
+
+//Set rootBox(HBox) as the new scene of the window
+stage.changeScene(rootBox);
+
+```
+![Left Dynamic Navigation2][imgLeftDynamicNav2]
+
+> Right dynamic navigation pane can be created and drawer event can be called in the same manner. 
+
+3) Top dynamic navigation with spacing from both sides (left and right)
+
+```java
+AnchorPane navigationPane = new AnchorPane();   //Pane used as the navigation
+navigationPane.setStyle("-fx-background-color: purple;");
+
+Button btnAction = new Button("Trigger Drawer Event!");
+HBox rootBox = new HBox(btnAction);     //Hbox used as the scene of the window
+rootBox.setAlignment(Pos.CENTER);
+
+CustomStage stage = new CustomStageBuilder()
+                .setWindowColor("#E46780")     //Color of the window
+                .setWindowTitle("Top dynamic navigation",HorizontalPos.RIGHT,HorizontalPos.CENTER)         // Set the title as "Left dynamic navigation", postions close,minimize,maximize buttons to the right side of the title-bar and set the title to the center of the title-bar.
+                .setTitleColor("white")
+                .setNavigationPane(Style.DYNAMIC,NavigationType.TOP,navigationPane,0,60,true) // Dynamic Top drawer with 30px space from the left and 30px space from right of the window (60px total horizontal space)
+                .build();
+
+stage.show();
+
+//Set button action to call dynamicDrawerEvent on click
+btnAction.setOnAction(e->{
+    stage.dynamicDrawerEvent(NavigationType.TOP);
+});
+
+//Set rootBox(HBox) as the new scene of the window
+stage.changeScene(rootBox);
+
+```
+![Top Dynamic Navigation][imgTopDynamicNav]
+
+
 
 
 
@@ -273,3 +573,16 @@ public class StageTest extends Application{
 [img1]: https://i.imgur.com/EHIIUGm.gif
 [imgTransparent]: https://i.imgur.com/vaUFHcw.gif
 [imgIcons]: https://i.imgur.com/WTNOFpY.gif
+
+[imgTitle]: https://i.imgur.com/a6nwQD3.gif
+
+[imgLeftStaticNav]: https://i.imgur.com/be2FW0o.png
+[imgRightStaticNav]: https://i.imgur.com/WH1jvRy.png
+[imgTopStaticNav]: https://i.imgur.com/ci3aMuS.png
+[imgBottomStaticNav]: https://i.imgur.com/tTSFmma.png
+
+[drawerApiLink]: https://oshan96.github.io/CustomStage/lk/vivoxalabs/customdrawer/CustomDrawer.html
+
+[imgLeftDynamicNav]: https://i.imgur.com/qRPhM0F.gif
+[imgLeftDynamicNav2]: https://i.imgur.com/DevLDn7.gif
+[imgTopDynamicNav]: https://i.imgur.com/8XHS8M8.gif
