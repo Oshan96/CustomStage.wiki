@@ -76,9 +76,28 @@ And many more ...
 ---
 ## Installing
 ---
-### Maven 
 
 - Latest (v1.2.2) CustomStage via JitPack (See the releases here : https://jitpack.io/#Oshan96/CustomStage)
+
+### Gradle
+
+> Add jitpack as a repository
+
+```
+repositories {
+    maven { url 'https://jitpack.io' }
+}
+```
+
+> Add dependancy
+
+```
+dependencies {
+    compile 'com.github.Oshan96:CustomStage:v1.2.2'
+}
+```
+
+### Maven 
 
 > Add jitpack as a repository
 
