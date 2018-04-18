@@ -870,7 +870,7 @@ public class CustomStageApp extends Application {
 
 > And this is the output and a full implementation of a CustomStage.
 
-![Result][imgFullImpl]
+![Result(https://i.imgur.com/nEpaLKg.gif)][imgFullImpl]
 
 
 
@@ -897,5 +897,5 @@ public class CustomStageApp extends Application {
 [imgLeftDynamicNav2]: https://i.imgur.com/DevLDn7.gif
 [imgTopDynamicNav]: https://i.imgur.com/8XHS8M8.gif
 
-[imgMultipleDynamicNav]: https://i.imgur.com/StVAyNn.gif
-[imgFullImpl]: https://i.imgur.com/nEpaLKg.gif
+[imgMultipleDynamicNav]: https://thumbs.gfycat.com/MiserableFineHuman-size_restricted.gif
+[imgFullImpl]: https://thumbs.gfycat.com/JampackedDetailedJapanesebeetle-size_restricted.gif
