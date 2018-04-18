@@ -24,7 +24,7 @@
     + [Dynamic navigation drawers](#dynamic-navigation-panes)
         + [CustomDrawer](#customdrawer)
         + [Using built-in dynamic navigation drawers](#using-built-in-dynamic-navigation-drawers)
-+ A complete implementation
++ [A complete implementation](#a-complete-implementation)
 
 ## 4) Sample images
 
@@ -580,6 +580,297 @@ stage.changeScene(rootBox);
 ```
 ![Top Dynamic Navigation][imgTopDynamicNav]
 
+4) Using Multiple navigation panes
+
+```java
+AnchorPane leftNav = new AnchorPane();   //Pane used as left the navigation
+leftNav.setStyle("-fx-background-color: purple;");
+AnchorPane bottomNav = new AnchorPane();   //Pane used as bottom the navigation
+bottomNav.setStyle("-fx-background-color: navy;");
+
+Button leftAction = new Button("Trigger left Drawer Event!");
+Button bottomAction = new Button("Trigger bottom  Drawer Event!");
+VBox rootBox = new VBox(10,leftAction,bottomAction);     //Vbox used as the scene of the window
+rootBox.setAlignment(Pos.CENTER);
+
+CustomStage stage = new CustomStageBuilder()
+                .setWindowColor("#E46780")     //Color of the window
+                .setWindowTitle("Multiple dynamic navigation",HorizontalPos.RIGHT,HorizontalPos.CENTER)         // Set the title as "Left dynamic navigation", postions close,minimize,maximize buttons to the right side of the title-bar and set the title to the center of the title-bar.
+                .setTitleColor("white")
+                .setNavigationPane(Style.DYNAMIC,NavigationType.LEFT,leftNav,50,0,false) // Dynamic LEFT drawer with 50px space from the top  of the window 
+                .setNavigationPane(Style.DYNAMIC,NavigationType.BOTTOM,bottomNav,0,60,true) // Dynamic LEFT drawer with 30px space from the left and 30px space from right side of the window 
+                .build();
+
+stage.show();
+
+//Set button action to call dynamicDrawerEvent on click for left navigation
+leftAction.setOnAction(e->{
+    stage.dynamicDrawerEvent(NavigationType.LEFT);
+});
+
+//Set button action to call dynamicDrawerEvent on click for bottom navigation
+bottomAction.setOnAction(e->{
+    stage.dynamicDrawerEvent(NavigationType.BOTTOM);
+});
+
+//Set rootBox(HBox) as the new scene of the window
+stage.changeScene(rootBox);
+```
+
+![Multiple Dynamic Navigations][imgMultipleDynamicNav]
+
+<br><br>
+
+---
+## A complete implementation
+---
+
+Assume :<br>
+1) "customapp.css", "CustomStageApp.java", "Navigation.fxml", "Scene1.fxml", "Scene2.fxml", "Scene3.fxml", "NavigationController.java", "btnClose.png", "btnMinimize.png", "btnMaximize.png", "btnRestore.png" files are located in the same directory
+(which is under "src/test").
+
+2) "NavigationController.java" is the controller of "Navigation.fxml" file.
+
+3) "btnS1","btnS2","btnS3" are javafx.scene.control.Button type variables which are included in "Navigation.fxml" and has the texts "Load Scene 1", "Load Scene 2", "Load Scene 3" respectively.
+
+4) All the 3 buttons ("btnS1","btnS2","btnS3") has the style class "nav-button".
+
+> Here are the classes (java) and resources (css and fxml)
+
+### customapp.css
+
+```css
+/*style the buttons in navigationPane*/
+.nav-button{
+    -fx-background-color: #2196F3;
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-style: bold;
+}
+
+/*change the color of the buttons in navigationPane on hover state*/
+.nav-button:hover {
+    -fx-background-color: #29B6F6;
+}
+```
+### Scene1.fxml
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #43A047;" xmlns="http://javafx.com/javafx/9" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Label layoutX="118.0" layoutY="143.0" style="-fx-text-fill: white;" text="This is Scene 1" AnchorPane.rightAnchor="72.39999999999998">
+         <font>
+            <Font size="64.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>
+```
+
+### Scene2.fxml
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #00BCD4;" xmlns="http://javafx.com/javafx/9" xmlns:fx="http://javafx.com/fxml/1">
+
+    <children>
+        <Label layoutX="118.0" layoutY="143.0" style="-fx-text-fill: white;" text="This is Scene 2" AnchorPane.rightAnchor="72.39999999999998">
+            <font>
+                <Font size="64.0" />
+            </font>
+        </Label>
+    </children>
+</AnchorPane>
+```
+
+### Scene3.fxml
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #00897B;" xmlns="http://javafx.com/javafx/9" xmlns:fx="http://javafx.com/fxml/1">
+
+    <children>
+        <Label layoutX="118.0" layoutY="143.0" style="-fx-text-fill: white;" text="This is Scene 3" AnchorPane.rightAnchor="72.39999999999998">
+            <font>
+                <Font size="64.0" />
+            </font>
+        </Label>
+    </children>
+
+</AnchorPane>
+```
+
+### Navigation.fxml
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane style="-fx-background-color: #FBC02D;" xmlns="http://javafx.com/javafx/9" xmlns:fx="http://javafx.com/fxml/1" fx:controller="test.NavigationController">
+   <children>
+      <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="190.0" spacing="10.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+         <children>
+            <Button fx:id="btnS1" accessibleRole="PARENT" mnemonicParsing="false" prefHeight="45.0" prefWidth="303.0" styleClass="nav-button" text="Load Scene 1" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font></Button>
+            <Button fx:id="btnS2" accessibleRole="PARENT" mnemonicParsing="false" prefHeight="45.0" prefWidth="303.0" styleClass="nav-button" text="Load Scene 2" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font></Button>
+            <Button fx:id="btnS3" accessibleRole="PARENT" mnemonicParsing="false" prefHeight="45.0" prefWidth="303.0" styleClass="nav-button" text="Load Scene 3" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font></Button>
+         </children>
+         <padding>
+            <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+         </padding>
+      </VBox>
+   </children>
+</AnchorPane>
+```
+
+### NavigationController.java
+
+```java
+package test;
+
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
+import javafx.scene.control.Button;
+import javafx.scene.layout.Pane;
+import lk.vivoxalabs.customstage.CustomStage;
+
+import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
+
+/**
+ * @author oshan
+ */
+public class NavigationController implements Initializable {
+
+    @FXML
+    Button btnS1,btnS2,btnS3;
+
+    private Pane scene1,scene2,scene3;
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+
+        //Load Scene1.fxml,Scene2.fxml and Scene3.fxml files
+        try {
+            scene1 = FXMLLoader.load(getClass().getResource("/test/Scene1.fxml"));
+            scene2 = FXMLLoader.load(getClass().getResource("/test/Scene2.fxml"));
+            scene3 = FXMLLoader.load(getClass().getResource("/test/Scene3.fxml"));
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        //set Scene1.fxml as the view of the window when "Load Scene 1" is clicked
+        btnS1.setOnAction(event->{
+            CustomStage stage = ((CustomStage)btnS1.getScene().getWindow());
+            stage.changeScene(scene1);
+        });
+
+        //set Scene2.fxml as the view of the window when "Load Scene 2" is clicked
+        btnS2.setOnAction(event->{
+            ((CustomStage)btnS2.getScene().getWindow()).changeScene(scene2);
+        });
+
+        //set Scene3.fxml as the view of the window when "Load Scene 3" is clicked
+        btnS3.setOnAction(event->{
+            ((CustomStage)btnS1.getScene().getWindow()).changeScene(scene3);
+        });
+
+
+    }
+}
+```
+
+Those are the additional files needed for the implementation. Now, for the Main class itself, the codings look like following.
+
+### CustomStageApp.java
+
+```java
+package test;
+
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.image.Image;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+import lk.vivoxalabs.customstage.CustomStage;
+import lk.vivoxalabs.customstage.CustomStageBuilder;
+import lk.vivoxalabs.customstage.tools.HorizontalPos;
+import lk.vivoxalabs.customstage.tools.NavigationType;
+import lk.vivoxalabs.customstage.tools.Style;
+
+/**
+ * @author oshan
+ */
+public class CustomStageApp extends Application {
+
+    public static void main(String[] args) {
+        launch(args);
+    }
+
+    @Override
+    public void start(Stage primaryStage) throws Exception {
+
+        AnchorPane navigationPane = FXMLLoader.load(getClass().getResource("/test/Navigation.fxml"));
+
+        CustomStage stage = new CustomStageBuilder()
+                .setWindowTitle("CustomStage App",HorizontalPos.RIGHT,HorizontalPos.CENTER)
+                .setActionIcons(new Image("/test/btnClose.png"),
+                        new Image("/test/btnMinimize.png"),
+                        new Image("/test/btnMaximize.png"),
+                        new Image("/test/btnRestore.png"))
+                .setNavigationPane(Style.DYNAMIC,NavigationType.LEFT,navigationPane,60,0,true)
+                .setTitleColor("black")
+                .setStyleSheet(getClass().getResource("/test/customapp.css"))
+                .setIcon("/test/logo.png")
+                .setButtonHoverColor("FFAB40","FFAB40","d32f2f")
+                .setDimensions(450,450,1920,1280) //Set min,max values for window resizing
+                .setWindowColor("FF6D00")
+                .build();
+
+        // Show/hide the navigation pane when the window is clicked
+        stage.getScene().getRoot().setOnMouseClicked(e->stage.dynamicDrawerEvent(NavigationType.LEFT));
+
+        stage.show();
+    }
+}
+```
+
+> And this is the output and a full implementation of a CustomStage.
+
+![Result][imgFullImpl]
 
 
 
@@ -605,3 +896,6 @@ stage.changeScene(rootBox);
 [imgLeftDynamicNav]: https://i.imgur.com/qRPhM0F.gif
 [imgLeftDynamicNav2]: https://i.imgur.com/DevLDn7.gif
 [imgTopDynamicNav]: https://i.imgur.com/8XHS8M8.gif
+
+[imgMultipleDynamicNav]: https://i.imgur.com/StVAyNn.gif
+[imgFullImpl]: https://i.imgur.com/nEpaLKg.gif
