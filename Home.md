@@ -877,7 +877,7 @@ public class CustomStageApp extends Application {
 
 
 
-[file1]: https://github.com/Oshan96/CustomStage/blob/master/src/lk/vivoxalabs/customstage/CustomStageBuilder.java
+[file1]: https://github.com/Oshan96/CustomStage/blob/master/src/main/java/lk/vivoxalabs/customstage/CustomStageBuilder.java
 
 [imgLogo]: https://i.imgur.com/uV4rDEM.png
 [img1]: https://i.imgur.com/EHIIUGm.gif
