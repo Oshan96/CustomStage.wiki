@@ -35,7 +35,7 @@
 
 ### What is CustomStage ? 
 
-> CustomStage is a JavaFx Undecorated Stage which includes the native behaviour of the default JavaFx Decorated Stage and is fully stylable. So CustomStage reduces the time costedin developing the undecorated window but the actual application.
+> CustomStage is a JavaFx Undecorated Stage which includes the native behaviour of the default JavaFx Decorated Stage and is fully stylable. So CustomStage reduces the time cost in developing the undecorated window but the actual application.
 
 ### For whom?
 
