@@ -77,7 +77,7 @@ And many more ...
 ## Installing
 ---
 
-- Latest (v1.2.2) CustomStage via JitPack (See the releases here : https://jitpack.io/#Oshan96/CustomStage)
+- Latest (v1.3.0) CustomStage via JitPack (See the releases here : https://jitpack.io/#Oshan96/CustomStage)
 
 ### Gradle
 
@@ -93,7 +93,7 @@ repositories {
 
 ```
 dependencies {
-    compile 'com.github.Oshan96:CustomStage:v1.2.2'
+    compile 'com.github.Oshan96:CustomStage:v1.3.0'
 }
 ```
 
@@ -116,7 +116,7 @@ dependencies {
 <dependency>
   <groupId>com.github.Oshan96</groupId>
   <artifactId>CustomStage</artifactId>
-  <version>v1.2.2</version>
+  <version>v1.3.0</version>
 </dependency>
 ```
 
