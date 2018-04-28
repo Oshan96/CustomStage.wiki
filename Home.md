@@ -24,6 +24,9 @@
     + [Dynamic navigation drawers](#dynamic-navigation-panes)
         + [CustomDrawer](#customdrawer)
         + [Using built-in dynamic navigation drawers](#using-built-in-dynamic-navigation-drawers)
++ [Additional Tools](#additional-tools)
+    + [FileLoader](#fileloader)
+    + [SceneManager](#scenemanager)
 + [A complete implementation](#a-complete-implementation)
 
 ## 4) Sample images
@@ -622,6 +625,172 @@ stage.changeScene(rootBox);
 <br><br>
 
 ---
+## Additional Tools
+---
+
+> Apart from the stylable window CustomStage provides. This library consists of some additonal tools which are very helpful in developing JavaFx applications.
+
+---
+### FileLoader
+---
+
+FileLoader is a tool provided within CustomStage framework, which can be used to **_load files from a given directory into memory_**.
+Basically, this FileLoader class requires two main inputs from the user.
+    1) Extention of the type of files needs to be loaded
+    2) Directory which the files need to be loaded from
+
+Following table explains the provided constructor paramaters for the FileLoader class.
+
+---
+| Parameter | Data Type | Description |
+|:---|:---|:---|
+| ext | String | The extention of the type of files which are need to be fetched and loaded |
+| dir | String | The directory path which the files need to be loaded from |
+| dir | URL | A URL of a file which represents the directory which the other files need to be loaded from (This is the recommended, easiest and most accurate way to retrieve files) |
+| manager | SceneManager | The SceneManager object which will map the loaded files (for FXML files only) |
+---
+
+**Example** : If you need to load all the FXML files inside your "/resources" directory, then you can use the FileLoader like this : 
+
+```java
+    FileLoader fileLoader = new FileLoader(getClass.getResource("/path-to-resource/MyFile.fxml"),"fxml");
+```
+This will create a FileLoader object which is eligible to load all the FXML files which are inside the same directory as "MyFile.fxml" file.
+
+---
+Following is an in-detail explanation of all the constructors in FileLoader class.
+
+**FileLoader(String ext)**
+---
+Creating a FileLoader object using this constructor will make the FileLoader object eligible to load the defined type of files (of the extention given using "ext" paramter) from the same directory as the **Caller Class**.
+
+> Ex : If the FileLoader object was created within Foo.class, and the "ext" was "fxml", then this will create a FileLoader object which is eligible to load all the FXML files within the same directory as Foo.class .
+
+However, this constructor shall not be used in development environment. Plus, this constructor uses StackTrace to catch the caller class and this has been created solely to be used through a [SceneManager](#scenemanager) object (Read the definition in [FileLoader API DOC][fileLoaderApi] why). Even so, it is still not recommended to be used will cause trouble, thus **_usage of this constructor in any way is deprecated_**.
+
+**FileLoader(String dir, String ext)**
+---
+This constructor is used to create a FileLoader object which is eligible to load the given type of files through "ext" which defines the file-extention from the directory which the path of it is represnted in String format using "dir" paramter. The String "dir" parameter should represent a directory if not, it will fail to retreive the files.
+
+> Ex : If all the PNG files which are located inside a directory which has the path "/path/to/pngfiles/" a FileLoader which can load the PNG files in that directory can be created as :
+ ```java
+FileLoader fileLoader = new FileLoader("/path/to/pngfiles","png");
+ ```
+
+ **FileLoader(URL dir, String ext)**
+ ---
+This is the constructor which is **_recommended to be used in development_**. 
+The URL "dir" **MUST represnt a URL of a file** which is in the directory where the other files are needed to be loaded from.
+If the provided URL is a directory, then this will fail to retrive the files from that directory and instead it will search for the files from the URL's parent directory (since the FileLoader will assume the URL represnts a file, thus will ignore the last part of the path), and if files of the provided extention are found, they will be loaded when called.
+
+> Ex : If there's a file called "MyFile.fxml" in a directory and all the "fxml" files from that directory needs to be loaded, then it can be done as :
+```java
+FileLoader fileLoader = new FileLoader(getClass().getResource("/path/to/file/MyFile.fxml","fxml"));
+``` 
+---
+> The constructors with the SceneManager parameter included are same as their constructors without SceneManager paramater on it. These constructors are only used in loading FXML files and managing them through SceneManager objects. 
+
+For more details about FileLoader, read the [api documentation][fileLoaderApi] of FileLoader.
+
+**Retreive/Load the files using FileLoader object**
+---
+The ```collect()``` method of FileLoader is used to retreive/load the files into memory.It will return a ```List<File>``` object of the loaded PNG files.
+
+Ex : This code will demonstrate creating a FileLoader which is able load PNG files from a directory, and loading those PNG files into memory. 
+
+```java
+FileLoader fileLoader = new FileLoader(getClass().getResource("/path/to/file/MyFile.png","png"));
+
+List<File> files = fileLoader.collect();
+``` 
+---
+### SceneManager
+---
+
+**What is SceneManager?**
+---
+When dealing with multiple views in a JavaFX application and we have to navigate through those different views as shown in [A complete implementation](#a-complete-implementation) what we do is, create FXMLLoader objects and load those scenes when needed. This creates trouble when we have to do so in multiple locations thus has either to load views over and over or keep them in an array or a similar kind of work. 
+
+What the SceneManager does is that it can be used to map all those FXML files with their relevent Controllers and you can retreive them whenever needed.
+
+**How to use SceneManager?**
+---
+
+There are two ways of doing so,
+
+ First method is to create a SceneManager and map the FXML files and their Controllers with IDs on your own as following :
+
+```java
+SceneManager manager = SceneManager();
+FXMLLoader loader = new FXMLLoader(getClass().getResource("/resources/Scene1.fxml"));
+FXMLLoader loader2 = new FXMLLoader(getClass().getResource("/resources/Scene2.fxml"));
+
+manager.addScene("s1",loader.load(),loader.getController());
+manager.addScene("s2",loader2.load(),loader2.getController());
+```
+
+And then those views and their controllers can be retrieved anytime using their mapped ID's.
+
+```java
+Node scene1 = manager.getScene("s1"); //gets Scene1.fxml view
+manager.getController("s1"); //gets the Controller of Scene1.fxml
+
+Node scene2 = manager.getScene("s2"); //gets Scene2.fxml view
+manager.getController("s2"); //gets the Controller of Scene2.fxml
+```
+
+Well, its still not good enough for us lazy-pants does it? Yup. It is not. So, here comes the second method. 
+SceneManager provides several methods (well, 3 actually) to automate this mapping process, saving you the time of creating all the FXMLLoader objects and keep ```loader.load()``` and ```loader2.load()``` and ```loader3.load()``` and so on.
+
+If all the FXML files are inside the same directory, then all you have to do is,
+
+```java
+SceneManager manager = new SceneManager();
+manager.automate(getClass().getResource("/path/to/fxmls/Scene1.fxml"));
+```
+There. All work done. All the FXML files are now loaded into "manager" and you **_call them using their FXML file names_**.
+
+Let's assume the FXML files are called "Scene1.fxml" and "Scene2.fxml" just like the above "method 1" code snippet. In method 1, we mapped the views ourselves giving the IDs we want. But when you automate this process, the IDs are named as for their FXML file's name.
+So, you can retrieve the views and controllers like this.
+
+```java
+Node scene1 = manager.getScene("Scene1"); //gets Scene1.fxml view
+manager.getController("Scene1"); //gets the Controller of Scene1.fxml
+
+Node scene2 = manager.getScene("Scene1"); //gets Scene2.fxml view
+manager.getController("Scene1"); //gets the Controller of Scene2.fxml
+``` 
+
+It's as simple as that.
+For more details of the ```automate()``` methods and SceneManager, please refer to the [SceneManager API Doc][sceneManagerApi]
+
+**Using in-built SceneManager of CustomStage**
+---
+CustomStage is in-built with a static SceneManager object thus it can be used anywhere in your application.
+All you have to do is enable the SceneManager object using ```automate()``` in the main class and use it anywhere.
+
+```java
+SceneManager manager =CustomStage.getDefaultSceneManager();
+manager.automate(getClass().getResource("/path/to/fxmls/Scene1.fxml"));
+```
+
+Will do the trick for you.
+So you will be able to access the views and controllers anywhere in your application afterwards like this : 
+
+```java
+SceneManager manager = CustomStage.getDefaultSceneManager();
+Node scene1 = manager.getScene("Scene1"); //gets Scene1.fxml view
+manager.getController("Scene1"); //gets the Controller of Scene1.fxml
+
+Node scene2 = manager.getScene("Scene1"); //gets Scene2.fxml view
+manager.getController("Scene1"); //gets the Controller of Scene2.fxml
+```
+
+**Important** : If you are using CustomStage's in-built SceneManager, then do not use ```automate``` method with no parameters, it will not work (It will call the ```FileLoader(String ext)``` constructor in SceneManager creationg and the StackTrace is wrong to be used through the CustomStage's in-built SceneManager object).
+
+So always remember to use the ```manager.automate(URL dir)``` method to automate the FXML file loading like done in the above examples. 
+
+---
 ## A complete implementation
 ---
 
@@ -879,6 +1048,10 @@ public class CustomStageApp extends Application {
 
 [file1]: https://github.com/Oshan96/CustomStage/blob/master/src/main/java/lk/vivoxalabs/customstage/CustomStageBuilder.java
 
+[drawerApiLink]: https://oshan96.github.io/CustomStage/lk/vivoxalabs/customdrawer/CustomDrawer.html
+[fileLoaderApi]: https://github.com/Oshan96/CustomStage/blob/master/docs/lk/vivoxalabs/scenemanager/tools/FileLoader.html
+[sceneManagerApi]: https://github.com/Oshan96/CustomStage/blob/master/docs/lk/vivoxalabs/scenemanager/SceneManager.html
+
 [imgLogo]: https://i.imgur.com/uV4rDEM.png
 [img1]: https://i.imgur.com/EHIIUGm.gif
 [imgTransparent]: https://i.imgur.com/vaUFHcw.gif
@@ -890,8 +1063,6 @@ public class CustomStageApp extends Application {
 [imgRightStaticNav]: https://i.imgur.com/WH1jvRy.png
 [imgTopStaticNav]: https://i.imgur.com/ci3aMuS.png
 [imgBottomStaticNav]: https://i.imgur.com/tTSFmma.png
-
-[drawerApiLink]: https://oshan96.github.io/CustomStage/lk/vivoxalabs/customdrawer/CustomDrawer.html
 
 [imgLeftDynamicNav]: https://i.imgur.com/qRPhM0F.gif
 [imgLeftDynamicNav2]: https://i.imgur.com/DevLDn7.gif
