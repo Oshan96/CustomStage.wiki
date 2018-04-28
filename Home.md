@@ -1049,8 +1049,8 @@ public class CustomStageApp extends Application {
 [file1]: https://github.com/Oshan96/CustomStage/blob/master/src/main/java/lk/vivoxalabs/customstage/CustomStageBuilder.java
 
 [drawerApiLink]: https://oshan96.github.io/CustomStage/lk/vivoxalabs/customdrawer/CustomDrawer.html
-[fileLoaderApi]: https://github.com/Oshan96/CustomStage/blob/master/docs/lk/vivoxalabs/scenemanager/tools/FileLoader.html
-[sceneManagerApi]: https://github.com/Oshan96/CustomStage/blob/master/docs/lk/vivoxalabs/scenemanager/SceneManager.html
+[fileLoaderApi]: https://oshan96.github.io/CustomStage/lk/vivoxalabs/scenemanager/tools/FileLoader.html
+[sceneManagerApi]: https://oshan96.github.io/CustomStage/lk/vivoxalabs/scenemanager/SceneManager.html
 
 [imgLogo]: https://i.imgur.com/uV4rDEM.png
 [img1]: https://i.imgur.com/EHIIUGm.gif
