@@ -80,7 +80,7 @@ And many more ...
 ## Installing
 ---
 
-- Latest (v1.3.0) CustomStage via JitPack (See the releases here : https://jitpack.io/#Oshan96/CustomStage)
+- Latest (v1.3.1) CustomStage via JitPack (See the releases here : https://jitpack.io/#Oshan96/CustomStage)
 
 ### Gradle
 
