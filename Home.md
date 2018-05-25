@@ -85,7 +85,7 @@ And many more ...
 ### Maven 
 
 ```xml
-  <dependency>
+<dependency>
     <groupId>lk.vivoxalabs.customstage</groupId>
     <artifactId>CustomStage</artifactId>
     <version>1.3.1</version>
