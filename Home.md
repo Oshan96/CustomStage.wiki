@@ -145,7 +145,7 @@ dependencies {
 </dependency>
 ```
 
-> Or [Download](https://bintray.com/oshan96/CustomStage/lk.vivoxalabs.customstage/_latestVersion#files) from releases and add the jar file as a dependency to your project<br><br>
+> Or [Download](https://bintray.com/oshan96/CustomStage/lk.vivoxalabs.customstage/_latestVersion) from releases and add the jar file as a dependency to your project<br><br>
 
 ---
 ## Examples
