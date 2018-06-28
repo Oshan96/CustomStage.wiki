@@ -1074,7 +1074,7 @@ public class CustomStageApp extends Application {
 [fileLoaderApi]: https://oshan96.github.io/CustomStage/lk/vivoxalabs/scenemanager/tools/FileLoader.html
 [sceneManagerApi]: https://oshan96.github.io/CustomStage/lk/vivoxalabs/scenemanager/SceneManager.html
 
-[imgLogo]: https://i.imgur.com/uV4rDEM.png
+[imgLogo]: https://i.imgur.com/hqhRymb.png
 [img1]: https://i.imgur.com/EHIIUGm.gif
 [imgTransparent]: https://i.imgur.com/vaUFHcw.gif
 [imgIcons]: https://i.imgur.com/WTNOFpY.gif
