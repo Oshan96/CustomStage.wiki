@@ -1,6 +1,6 @@
 # CustomStage
 
-![CustomStage Logo][imgLogo]
+<img src="https://i.imgur.com/hqhRymb.png" width="250" height="250">
 
 ---
 ## Table of contents
