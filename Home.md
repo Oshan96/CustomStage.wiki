@@ -88,7 +88,7 @@ And many more ...
 <dependency>
     <groupId>lk.vivoxalabs.customstage</groupId>
     <artifactId>CustomStage</artifactId>
-    <version>1.3.1</version>
+    <version>1.3.2</version>
 </dependency>
 ```
 
@@ -96,7 +96,7 @@ And many more ...
 
 ```
   dependencies {
-    compile 'lk.vivoxalabs.customstage:CustomStage:1.3.1'
+    compile 'lk.vivoxalabs.customstage:CustomStage:1.3.2'
   }
 ```
 
